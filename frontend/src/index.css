@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, .dark {
+  --bg: 6 5 22;
+  --surface: 18 14 46;
+  --fg: 240 241 252;
+  --muted: 163 167 196;
+  --line: 255 255 255;
+}
+.light {
+  --bg: 245 245 252;
+  --surface: 255 255 255;
+  --fg: 20 18 48;
+  --muted: 90 94 128;
+  --line: 20 18 48;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg text-fg font-sans antialiased; }
+  ::selection { background: rgba(124, 92, 255, .4); }
+  :focus-visible { outline: 2px solid #9585FF; outline-offset: 2px; }
+}
+
+@layer components {
+  .glass {
+    @apply border border-line/10 bg-surface/60 backdrop-blur-xl;
+    box-shadow: inset 0 1px 0 rgb(var(--line) / .06), 0 20px 60px -20px rgba(60, 30, 180, .35);
+  }
+  .glass-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-glow; }
+  .text-gradient { @apply bg-brand-text bg-clip-text text-transparent; }
+  .field {
+    @apply flex items-center gap-3 rounded-xl border border-line/10 bg-bg/50 px-3.5 py-3 text-sm transition
+           focus-within:border-brand-400 focus-within:shadow-[0_0_0_3px_rgba(124,92,255,.2)];
+  }
+  .field input { @apply w-full bg-transparent text-fg outline-none placeholder:text-muted/70; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
